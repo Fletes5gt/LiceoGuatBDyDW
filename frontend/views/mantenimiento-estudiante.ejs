@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Mantenimiento - Consulta</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body data-user-rol="<%= user_rol %>"> 
+    <%- include('partials/header', { username: username }) %>
+
+    <main class="container">
+        <section class="module-section">
+            <div class="module-header">
+                <h1>Mantenimiento (Consulta)</h1>
+                </div>
+            
+            <div id="mensaje" class="message"></div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID Mant.</th>
+                            <th>Instrumento</th>
+                            <th>Fecha</th>
+                            <th>Acción</th>
+                            <th>Costo</th>
+                            <th>Técnico</th>
+                            <th id="headerAccionesMantenimiento">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaMantenimiento">
+                        <tr><td colspan="7" class="empty-state">Cargando datos...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="/js/mantenimiento-estudiante.js"></script>
+</body>
+</html>

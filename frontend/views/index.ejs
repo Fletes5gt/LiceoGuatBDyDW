@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Iniciar Sesión - Banda Escolar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+    <%- include('partials/header', { username: undefined }) %>
+
+    <main>
+        <section class="login-container">
+            <h1>Iniciar Sesión</h1>
+            
+            <a href="/api/auth/google" class="btn-google">
+                <i class="fab fa-google"></i> Iniciar sesión con Google
+            </a>
+            <div class="auth-divider">o</div>
+            <form id="loginForm" novalidate>
+                <label for="usernameL">Usuario</label>
+                <input id="usernameL" name="username" type="text" required />
+                
+                <label for="passwordL">Contraseña</label>
+                <input id="passwordL" name="password" type="password" required />
+
+                <button type="submit">Entrar</button>
+            </form>
+            <p class="small">¿No tienes cuenta? <a href="/register">Regístrate</a></p>
+            
+            <div id="loginMessage" class="message error"></div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<header class="site-header">
+  <div class="container">
+    
+    <% if (typeof showSidebarButton !== 'undefined' && showSidebarButton) { %>
+      <button class="menu-toggle" id="menuToggle">
+          <i class="fas fa-bars"></i>
+      </button>
+    <% } %>
+    <div class="logo-title">
+      <i class="fas fa-drum fa-2x" style="color:#FFC300;"></i> 
+      <h2>LICEO GUATEMALA - BANDA ESCOLAR</h2>
+    </div>
+
+    <nav>
+      <% if (username) { %>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/logout">Cerrar Sesión (<%= username %>)</a>
+      <% } else { %>
+        <a href="/">Login</a>
+        <a href="/register">Registrar</a>
+      <% } %>
+    </nav>
+  </div>
+</header>

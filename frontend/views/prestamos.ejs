@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Préstamos - Banda Escolar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+    <%- include('partials/header', { username: username }) %>
+
+    <main class="container">
+        <section class="module-section">
+            <div class="module-header">
+                <h1>Registro de Préstamos</h1>
+                <button id="toggleFormButton" class="btn-primary" onclick="mostrarFormulario()">+ Registrar Préstamo</button>
+            </div>
+            
+            <div id="mensaje" class="message"></div>
+
+            <div id="formularioPrestamo" class="form-container" style="display: none;">
+                <h3>Nuevo Préstamo</h3>
+                <form id="formPrestamo">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="id_instrumento">Instrumento *</label>
+                            <select id="id_instrumento" required>
+                                <option value="">Cargando...</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="id_personal">Personal (A quién se presta) *</label>
+                            <select id="id_personal" required>
+                                <option value="">Cargando...</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fecha_prestamo">Fecha de Préstamo *</label>
+                            <input type="date" id="fecha_prestamo" required />
+                        </div>
+                    
+                        <div class="form-group">
+                            <label for="fecha_devolucion_prevista">Fecha Estimada de Devolución *</label>
+                            <input type="date" id="fecha_devolucion_prevista" required />
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="condicion_devolucion">Condiciones del Préstamo *</label>
+                            <textarea id="condicion_devolucion" rows="3" required></textarea>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">Guardar Préstamo</button>
+                        <button type="button" class="btn-secondary" onclick="ocultarFormulario()">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="filter-container">
+                <div class="form-group">
+                    <label for="filtroInstrumento">Instrumento</label>
+                    <select id="filtroInstrumento">
+                        <option value="">Todos</option>
+                        </select>
+                </div>
+                <div class="form-group">
+                    <label for="filtroPersonal">Personal</label>
+                    <select id="filtroPersonal">
+                        <option value="">Todos</option>
+                        </select>
+                </div>
+                <div class="form-group">
+                    <label for="filtroEstadoPrestamo">Estado</label>
+                    <select id="filtroEstadoPrestamo">
+                        <option value="">Todos</option>
+                        <option value="Pendiente">Pendiente (No devuelto)</option>
+                        <option value="Devuelto">Devuelto</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="filtroFechaDesde">Fecha Préstamo (Desde)</label>
+                    <input type="date" id="filtroFechaDesde">
+                </div>
+                <div class="form-group">
+                    <label for="filtroFechaHasta">Fecha Préstamo (Hasta)</label>
+                    <input type="date" id="filtroFechaHasta">
+                </div>
+            </div>
+            
+            <div class="filter-actions">
+                <button type="button" id="btnFiltrar" class="btn-primary">Filtrar</button>
+                <button type="button" id="btnLimpiarFiltros" class="btn-secondary">Limpiar</button>
+            </div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID Prest.</th>
+                            <th>Instrumento</th>
+                            <th>Personal</th>
+                            <th>Fecha Préstamo</th>
+                            <th>Dev. Prevista</th>
+                            <th>Fecha Dev. Real</th> <th>Condiciones</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaPrestamos">
+                        <tr><td colspan="8" class="empty-state">Cargando datos...</td></tr> </tbody>
+                </table>
+            </div>
+
+        </section>
+    </main>
+
+    <div id="modalEditar" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <span class="modal-close" onclick="cerrarModalEditar()">&times;</span>
+            <h3>Editar Préstamo</h3>
+            
+            <form id="formEditar">
+                <input type="hidden" id="edit_id_prestamo">
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="edit_id_instrumento">Instrumento *</label>
+                        <select id="edit_id_instrumento" required>
+                            </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit_id_personal">Personal (A quién se presta) *</label>
+                        <select id="edit_id_personal" required>
+                            </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit_fecha_prestamo">Fecha de Préstamo *</label>
+                        <input type="date" id="edit_fecha_prestamo" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="edit_fecha_devolucion_prevista">Fecha Estimada de Devolución *</label>
+                        <input type="date" id="edit_fecha_devolucion_prevista" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="edit_fecha_devolucion_real">Fecha Devolución Real</label>
+                        <input type="date" id="edit_fecha_devolucion_real" />
+                        <small>Dejar en blanco si aún no se ha devuelto.</small>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="edit_condicion_devolucion">Condiciones del Préstamo *</label>
+                        <textarea id="edit_condicion_devolucion" rows="3" required></textarea>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Guardar Cambios</button>
+                    <button type="button" class="btn-secondary" onclick="cerrarModalEditar()">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="/js/prestamos.js"></script>
+</body>
+</html>

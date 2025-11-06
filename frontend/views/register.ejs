@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Registrar - Banda Escolar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+    <%- include('partials/header', { username: undefined }) %>
+
+    <main>
+        <section class="login-container">
+            <h1>Registrar usuario</h1>
+            
+            <a href="/api/auth/google" class="btn-google">
+                <i class="fab fa-google"></i> Continuar con Google
+            </a>
+            <div class="auth-divider">o</div>
+            <form id="registerForm" novalidate>
+                <label for="usernameR">Usuario</label>
+                <input id="usernameR" name="username" type="text" required />
+                
+                <label for="emailR">Email (Opcional)</label>
+                <input id="emailR" name="email" type="email" />
+
+                <label for="rolR">Tipo de Cuenta</label>
+                <select id="rolR" name="rol" required>
+                    <option value="estudiante" selected>Estudiante</option>
+                    <option value="administrador">Administrador</option>
+                </select>
+                <small>Elige el tipo de dashboard al que quieres acceder.</small>
+
+                <div id="adminCodeBlock" style="display:none; margin-top: 1rem;">
+                    <label for="codigo_adminR">Código de Administrador</label>
+                    <input id="codigo_adminR" name="codigo_admin" type="password" />
+                    <small>Requerido si seleccionas "Administrador".</small>
+                </div>
+                
+                <label for="passwordR">Contraseña</label>
+                <input id="passwordR" name="password" type="password" required />
+
+                <button type="submit">Crear cuenta</button>
+            </form>
+
+            <p class="small">¿Ya tienes cuenta? <a href="/">Ir a login</a></p>
+            <div id="registerMessage" class="message"></div>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const rolSelect = document.getElementById('rolR');
+            const adminCodeBlock = document.getElementById('adminCodeBlock');
+            
+            if (rolSelect) {
+                rolSelect.addEventListener('change', () => {
+                    if (rolSelect.value === 'administrador') {
+                        adminCodeBlock.style.display = 'block';
+                    } else {
+                        adminCodeBlock.style.display = 'none';
+                    }
+                });
+            }
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+/* ============================================================= */
+/* NUEVO DISEÑO MEJORADO - DASHBOARD ANÁLISIS          */
+/* ============================================================= */
+
+/* --- Colores y Fuentes Base --- */
+:root {
+  --font-main: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-code: 'Fira Code', 'Consolas', 'Monaco', monospace;
+
+  /* Paleta de Colores */
+  --color-primary: #007bff; /* Azul primario vibrante */
+  --color-primary-dark: #0056b3;
+  --color-secondary: #343a40; /* Gris oscuro para sidebar */
+  --color-secondary-light: #495057;
+  --color-text-light: #f8f9fa;
+  --color-text-dark: #212529;
+  --color-background: #f4f7f6; /* Fondo general gris claro */
+  --color-card-bg: #ffffff;    /* Fondo de las "tarjetas" */
+  --color-border: #dee2e6;
+}
+
+/* --- Estilos Globales --- */
+body {
+  margin: 0;
+  font-family: var(--font-main);
+  background-color: var(--color-background);
+  color: var(--color-text-dark);
+  line-height: 1.6;
+}
+
+* {
+  box-sizing: border-box; /* Manejo de "cajas" más intuitivo */
+}
+
+/* --- Contenedor Principal de la App --- */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* --- Barra Lateral (Sidebar) --- */
+.sidebar {
+  width: 260px; /* Un poco más ancho */
+  background: var(--color-secondary);
+  padding: 20px 0;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0; /* Evita que se encoja */
+}
+
+.sidebar h2 {
+  font-size: 1.5em;
+  color: white;
+  text-align: center;
+  padding-bottom: 20px;
+  margin: 0 0 20px 0;
+  width: 100%;
+  border-bottom: 1px solid var(--color-secondary-light);
+}
+
+.sidebar ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+}
+
+.sidebar ul li a {
+  display: flex; /* Usamos flex para alinear íconos (si los pones) */
+  align-items: center;
+  padding: 16px 30px;
+  text-decoration: none;
+  color: var(--color-text-light);
+  font-weight: 500; /* Ligeramente más grueso */
+  border-left: 4px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.sidebar ul li a:hover {
+  background-color: var(--color-secondary-light);
+  color: white;
+  border-left-color: var(--color-primary);
+}
+
+/* --- Contenido Principal --- */
+.main-content {
+  flex-grow: 1;
+  padding: 40px;
+  overflow-y: auto; /* Permite scroll si el contenido es largo */
+}
+
+/* --- Contenedor tipo "Tarjeta" para el contenido --- */
+.content-card {
+  background: var(--color-card-bg);
+  border-radius: 12px;
+  padding: 30px 40px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  margin-bottom: 30px;
+}
+
+.main-content h1 {
+  font-size: 2.5em;
+  color: var(--color-text-dark);
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 30px;
+}
+
+.main-content h2 {
+  font-size: 1.8em;
+  color: var(--color-text-dark);
+  margin-top: 20px;
+  margin-bottom: 15px;
+  text-align: center;
+  border-bottom: 2px solid var(--color-border);
+  padding-bottom: 10px;
+}
+
+.main-content p {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 1.1em;
+  color: #555;
+}
+
+/* --- Contenedor de Botones (Centrado y con espacio) --- */
+.button-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px; /* Espacio entre botones */
+  margin-bottom: 30px;
+}
+
+/* --- Estilo de Botones Mejorado --- */
+button {
+  background-color: var(--color-primary);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1.0em;
+  font-weight: 600; /* Texto más grueso */
+  margin: 0; /* Quitamos margen, usamos 'gap' en el contenedor */
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 2px 4px rgba(0, 123, 255, 0.2); /* Sombra/Glow sutil */
+}
+
+button:hover {
+  background-color: var(--color-primary-dark);
+  transform: translateY(-2px); /* Efecto "levantar" */
+  box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3);
+}
+
+/* --- Estilo de Tabla Mejorado --- */
+table {
+  width: 100%;
+  border-collapse: separate; /* Permite bordes redondeados */
+  border-spacing: 0;
+  margin-top: 30px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  background-color: var(--color-card-bg);
+  border-radius: 8px;
+  overflow: hidden; /* Clave para los bordes redondeados */
+}
+
+th, td {
+  border-bottom: 1px solid var(--color-border);
+  padding: 16px;
+  text-align: left;
+}
+
+th {
+  background-color: #f8f9fa; /* Fondo de encabezado muy sutil */
+  font-weight: 600;
+  color: var(--color-secondary);
+  text-transform: uppercase;
+  font-size: 0.85em;
+  letter-spacing: 0.5px;
+}
+
+/* Efecto hover en las filas de la tabla */
+tr:hover {
+  background-color: #f1f9ff; /* Un azul muy claro al pasar el mouse */
+}
+
+/* Quitar borde de la última fila */
+tr:last-child td {
+  border-bottom: none;
+}
+
+/* --- Estilo de Plan EXPLAIN Mejorado --- */
+pre {
+  background-color: #2b2b2b;
+  color: #e6e1cf;
+  padding: 20px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-family: var(--font-code);
+  font-size: 0.95em;
+  line-height: 1.7;
+  margin-top: 30px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* --- Mensajes de Carga y Error --- */
+.loading-message, .error-message {
+  text-align: center;
+  font-weight: bold;
+  font-size: 1.1em;
+  margin-top: 30px;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.loading-message {
+  color: var(--color-text-dark);
+  background-color: #eef;
+}
+
+.error-message {
+  color: #721c24; /* Rojo oscuro */
+  background-color: #f8d7da; /* Fondo rosado */
+  border: 1px solid #f5c6cb;
+}

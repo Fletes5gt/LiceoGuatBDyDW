@@ -1,0 +1,202 @@
+/* Base */
+body {
+  text-align: center;
+  background-color: #f0f4f8; /* Color de fondo claro */
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  color: #334e68;
+}
+
+h1 {
+  font-size: 4rem;
+  color: #123456;
+  font-family: "Arvo", cursive;
+  text-shadow: 2px 2px #d4e1f1;
+  margin: 40px 0 20px;
+}
+
+footer {
+  color: #92a4b3;
+  font-family: sans-serif;
+  margin-top: 50px;
+  font-size: 0.9rem;
+}
+
+.key-hint {
+  color: #657786;
+  font-size: 1.2rem;
+  opacity: 0.8;
+  margin-top: 10px;
+}
+
+/* Sound Display */
+#sound-display {
+  height: 40px;
+  font-size: 1.5rem;
+  color: #e53935; /* Un toque de color para el feedback */
+  font-weight: bold;
+  margin: 10px auto;
+  min-height: 20px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* Controls */
+.controls {
+  margin: 20px auto;
+  padding: 15px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  max-width: 900px;
+}
+
+.controls label,
+.controls input,
+.controls button {
+  vertical-align: middle;
+}
+
+#volume {
+  width: 120px;
+}
+
+/* Estilos de botones de control */
+.controls button,
+.metronome-controls button {
+  padding: 10px 20px;
+  background-color: #337ab7;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.controls button:hover,
+.metronome-controls button:hover {
+  background-color: #286090;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.controls button:active,
+.metronome-controls button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Drum Pad */
+.set {
+  margin: 5% auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  max-width: 800px;
+  padding: 0 20px;
+}
+
+.drum {
+  outline: none;
+  border: 4px solid #fff;
+  font-size: 5rem;
+  font-family: 'Arvo', cursive;
+  line-height: 1;
+  font-weight: 900;
+  color: #123456;
+  text-shadow: none;
+  border-radius: 15px;
+  width: 130px;
+  height: 130px;
+  text-align: center;
+  background-color: #fff;
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+  transition: all 0.1s ease;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+.drum:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+.drum:active {
+  transform: translateY(2px);
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+/* Background Images */
+.w { background-image: url("images/tom1.png"); }
+.a { background-image: url("images/tom2.png"); }
+.s { background-image: url("images/tom3.png"); }
+.d { background-image: url("images/tom4.png"); }
+.j { background-image: url("images/snare.png"); }
+.k { background-image: url("images/crash.png"); }
+.l { background-image: url("images/kick.png"); }
+
+/* Pressed Effect */
+.pressed {
+  opacity: 0.8;
+  transform: scale(0.95);
+  box-shadow: inset 0 3px 8px rgba(0,0,0,0.2), 0 2px 4px 0 #92a4b3;
+  border-color: #aebfd1;
+}
+
+/* Metrónomo */
+.metronome-container {
+  margin-top: 30px;
+  padding: 15px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  display: inline-block;
+}
+
+#metronome-bpm {
+  font-size: 1.2rem;
+  margin-right: 10px;
+  font-weight: bold;
+  color: #123456;
+}
+
+#bpm-input {
+  width: 60px;
+  font-size: 1.1rem;
+  padding: 5px;
+  border-radius: 8px;
+  border: 1px solid #c8d4e0;
+  text-align: center;
+}
+
+.metronome-controls {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  h1 { font-size: 3rem; }
+  .drum {
+    width: 90px;
+    height: 90px;
+    font-size: 3.5rem;
+  }
+  .set { gap: 10px; }
+  .controls {
+    flex-direction: column;
+    padding: 10px;
+  }
+}

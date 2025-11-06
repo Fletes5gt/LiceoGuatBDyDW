@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+    <meta charset="utf-8">
+    <title>Juego de Dados Pro</title>
+    <link href="https://fonts.googleapis.com/css?family=Indie+Flower|Lobster" rel="stylesheet">
+    <style>
+        /* Estilos generales del contenedor y el cuerpo */
+        body {
+            background-color: #2F4F4F; /* Un tono de verde oscuro y elegante */
+            margin: 0;
+            padding: 20px;
+            color: #E0FFFF; /* Un color claro para el texto */
+            font-family: 'Indie Flower', cursive;
+        }
+
+        .container {
+            width: 80%;
+            max-width: 960px;
+            margin: auto;
+            text-align: center;
+        }
+
+        h1 {
+            margin: 30px;
+            font-family: 'Lobster', cursive;
+            text-shadow: 3px 3px 5px #1C313A;
+            font-size: 5rem;
+            color: #FFD700; /* Dorado para el título */
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        p {
+            font-size: 1.8rem;
+            color: #ADD8E6; /* Un azul claro */
+        }
+
+        /* Estilos de los dados y sus puntos */
+        .dice-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .dice-face {
+            width: 150px;
+            height: 150px;
+            background: #8B0000; /* Un rojo intenso */
+            border-radius: 20px;
+            display: grid;
+            position: relative;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease-in-out;
+            cursor: pointer;
+        }
+        
+        .dice-face:hover {
+            transform: translateY(-5px);
+        }
+
+        .dot {
+            width: 25px;
+            height: 25px;
+            background: #F0F8FF; /* Un color blanco azulado */
+            border-radius: 50%;
+            place-self: center;
+            box-shadow: inset 0 0 5px rgba(0,0,0,0.5);
+        }
+
+        /* Posiciones de los puntos para cada cara del dado (usando grid) */
+        .face-1 { grid-template-rows: repeat(3, 1fr); grid-template-columns: repeat(3, 1fr); }
+        .face-1 .dot:nth-child(1) { grid-area: 2 / 2; }
+
+        .face-2 { grid-template-rows: repeat(3, 1fr); grid-template-columns: repeat(3, 1fr); }
+        .face-2 .dot:nth-child(1) { grid-area: 1 / 1; }
+        .face-2 .dot:nth-child(2) { grid-area: 3 / 3; }
+
+        .face-3 { grid-template-rows: repeat(3, 1fr); grid-template-columns: repeat(3, 1fr); }
+        .face-3 .dot:nth-child(1) { grid-area: 1 / 1; }
+        .face-3 .dot:nth-child(2) { grid-area: 2 / 2; }
+        .face-3 .dot:nth-child(3) { grid-area: 3 / 3; }
+
+        .face-4 { grid-template-rows: repeat(2, 1fr); grid-template-columns: repeat(2, 1fr); }
+        .face-4 .dot:nth-child(1) { grid-area: 1 / 1; }
+        .face-4 .dot:nth-child(2) { grid-area: 1 / 2; }
+        .face-4 .dot:nth-child(3) { grid-area: 2 / 1; }
+        .face-4 .dot:nth-child(4) { grid-area: 2 / 2; }
+
+        .face-5 { grid-template-rows: repeat(3, 1fr); grid-template-columns: repeat(3, 1fr); }
+        .face-5 .dot:nth-child(1) { grid-area: 1 / 1; }
+        .face-5 .dot:nth-child(2) { grid-area: 1 / 3; }
+        .face-5 .dot:nth-child(3) { grid-area: 2 / 2; }
+        .face-5 .dot:nth-child(4) { grid-area: 3 / 1; }
+        .face-5 .dot:nth-child(5) { grid-area: 3 / 3; }
+
+        .face-6 { grid-template-rows: repeat(3, 1fr); grid-template-columns: repeat(2, 1fr); }
+        .face-6 .dot:nth-child(1) { grid-area: 1 / 1; }
+        .face-6 .dot:nth-child(2) { grid-area: 1 / 2; }
+        .face-6 .dot:nth-child(3) { grid-area: 2 / 1; }
+        .face-6 .dot:nth-child(4) { grid-area: 2 / 2; }
+        .face-6 .dot:nth-child(5) { grid-area: 3 / 1; }
+        .face-6 .dot:nth-child(6) { grid-area: 3 / 2; }
+
+        /* Estilos de los botones */
+        .controls {
+            margin: 40px 0;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #FF6347, #FF4500); /* Tonos de naranja y rojo */
+            border: none;
+            color: white;
+            padding: 15px 35px;
+            font-size: 1.4rem;
+            margin: 10px;
+            cursor: pointer;
+            border-radius: 30px;
+            font-family: 'Lobster', cursive;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: linear-gradient(45deg, #FF4500, #FF6347);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+        }
+
+        /* Estilos para el marcador de estadísticas */
+        .game-stats {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 15px;
+        }
+
+        .stat-box {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #FFD700;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: #ADD8E6;
+        }
+
+        footer {
+            margin-top: 40px;
+            font-family: 'Indie Flower', cursive;
+            color: #98FB98; /* Verde menta */
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="main-title">¡Es hora de rodar!</h1>
+        
+        <div class="controls">
+            <button class="btn" onclick="startGame()">🎲 Lanzar Dados</button>
+            <button class="btn" onclick="resetGame()">🔄 Reiniciar Récords</button>
+        </div>
+
+        <div class="dice-container">
+            <div>
+                <p>Jugador 1</p>
+                <div class="dice-face face-6" id="dice1">
+                    <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+                    <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+                </div>
+            </div>
+            <div>
+                <p>Jugador 2</p>
+                <div class="dice-face face-6" id="dice2">
+                    <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+                    <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-stats">
+            <div class="stat-box">
+                <div class="stat-number" id="games-played">0</div>
+                <div class="stat-label">Juegos Jugados</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number" id="player1-wins">0</div>
+                <div class="stat-label">Victorias J1</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number" id="player2-wins">0</div>
+                <div class="stat-label">Victorias J2</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number" id="ties">0</div>
+                <div class="stat-label">Empates</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        🎲 Hecho con pasión para Diseño de Aplicaciones Web 🎲
+    </footer>
+
+    <script>
+        // Variables para guardar el estado del juego
+        let stats = JSON.parse(localStorage.getItem('diceGameStats')) || {
+            gamesPlayed: 0,
+            player1Wins: 0,
+            player2Wins: 0,
+            ties: 0
+        };
+
+        // Función para actualizar la visualización del dado
+        function updateDiceFace(diceElement, number) {
+            diceElement.className = `dice-face face-${number}`;
+            diceElement.innerHTML = ''; // Limpiar puntos anteriores
+            for (let i = 0; i < number; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'dot';
+                diceElement.appendChild(dot);
+            }
+        }
+
+        // Función para actualizar las estadísticas en la UI
+        function updateStatsUI() {
+            document.getElementById('games-played').textContent = stats.gamesPlayed;
+            document.getElementById('player1-wins').textContent = stats.player1Wins;
+            document.getElementById('player2-wins').textContent = stats.player2Wins;
+            document.getElementById('ties').textContent = stats.ties;
+        }
+
+        // Función principal para iniciar el juego
+        function startGame() {
+            const dice1Element = document.getElementById('dice1');
+            const dice2Element = document.getElementById('dice2');
+            const titleElement = document.getElementById('main-title');
+
+            // Generar números aleatorios para cada dado
+            const roll1 = Math.floor(Math.random() * 6) + 1;
+            const roll2 = Math.floor(Math.random() * 6) + 1;
+            
+            // Actualizar los dados visualmente
+            updateDiceFace(dice1Element, roll1);
+            updateDiceFace(dice2Element, roll2);
+
+            // Determinar el ganador y actualizar el título
+            let message = '';
+            if (roll1 > roll2) {
+                message = '🏆 ¡Jugador 1 es el ganador!';
+                stats.player1Wins++;
+            } else if (roll2 > roll1) {
+                message = '¡Jugador 2 se lleva la victoria! 🏆';
+                stats.player2Wins++;
+            } else {
+                message = '🤝 ¡Es un empate!';
+                stats.ties++;
+            }
+            titleElement.textContent = message;
+
+            // Actualizar el contador de juegos
+            stats.gamesPlayed++;
+            
+            // Guardar y mostrar las estadísticas
+            localStorage.setItem('diceGameStats', JSON.stringify(stats));
+            updateStatsUI();
+        }
+
+        // Función para reiniciar el juego
+        function resetGame() {
+            if (confirm("¿Estás seguro de que quieres reiniciar los récords del juego?")) {
+                stats = {
+                    gamesPlayed: 0,
+                    player1Wins: 0,
+                    player2Wins: 0,
+                    ties: 0
+                };
+                localStorage.setItem('diceGameStats', JSON.stringify(stats));
+                updateStatsUI();
+                document.getElementById('main-title').textContent = '¡Récords Reiniciados! Juega de nuevo.';
+                
+                // Reiniciar los dados a la cara 1 para indicar el estado inicial
+                updateDiceFace(document.getElementById('dice1'), 1);
+                updateDiceFace(document.getElementById('dice2'), 1);
+            }
+        }
+
+        // Cargar las estadísticas al inicio
+        window.onload = function() {
+            updateStatsUI();
+            // Inicializar los dados a la cara 1 para un aspecto limpio
+            updateDiceFace(document.getElementById('dice1'), 1);
+            updateDiceFace(document.getElementById('dice2'), 1);
+        };
+    </script>
+</body>
+</html>

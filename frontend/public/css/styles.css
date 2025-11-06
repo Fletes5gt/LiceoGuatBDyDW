@@ -1,0 +1,1196 @@
+/* ============================================================= */
+/* PROYECTO FINAL - GESTIÓN DE INSTRUMENTOS                      */
+/* ESTILOS: ELEGANTE FORMAL (GRIS/AZUL/AMARILLO VIVO) - VERSIÓN 4.0 */
+/* ============================================================= */
+
+/*
+   PALETA DE COLORES FINAL:
+   Fondo Header/Primario: Gris Carbón Oscuro (#36454F) 
+   Azul Institucional (Texto/Acento): #1C3F71
+   Amarillo Vivo (Acentos/Hover): #FFC300
+   Fondo de Página: #F0F0E8
+*/
+
+/* ------------------------------------------------------------- */
+/* Reset y estilos generales */
+/* ------------------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Lato', sans-serif; 
+    background: #f0f0e8; 
+    min-height: 100vh;
+    color: #2c2c2c;
+}
+
+.container {
+    width: 92%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ------------------------------------------------------------- */
+/* Header */
+/* ------------------------------------------------------------- */
+.site-header {
+    /* PRIMARIO: Gris Carbón Elegante */
+    background: #36454F; 
+    color: #f5f5f0;
+    padding: 20px 0;
+    border-bottom: 4px solid transparent;
+    /* Franja institucional (Azul/Amarillo/Rojo) */
+    border-image: linear-gradient(to right, #0033A0 0%, #0033A0 33%, #FFC300 33%, #FFC300 66%, #CE1126 66%, #CE1126 100%) 1;
+}
+
+.site-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.site-header .logo-title {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.site-header h2 {
+    margin: 0;
+    font-family: 'Playfair Display', serif; 
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #ffffff;
+}
+
+.site-header nav {
+    display: flex;
+    gap: 12px;
+}
+
+/* Diseño de los botones de Header (Dashboard / Cerrar Sesión) */
+.site-header nav a {
+    color: #ffffff; 
+    background: transparent; 
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 20px;
+    border-radius: 4px; 
+    transition: all 0.2s ease;
+    font-size: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.4); 
+}
+
+.site-header nav a:hover {
+    /* Amarillo VIVO al hacer hover */
+    background: #FFC300; 
+    color: #36454F; /* Texto oscuro sobre amarillo */
+    border-color: #FFC300;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* ------------------------------------------------------------- */
+/* Login / Register container */
+/* ------------------------------------------------------------- */
+.login-container {
+    max-width: 420px; 
+    margin: 70px auto;
+    background: #ffffff;
+    padding: 50px 40px; 
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); 
+    border-top: 4px solid transparent;
+    /* Franja institucional en el login */
+    border-image: linear-gradient(to right, #0033A0 0%, #0033A0 33%, #FFC300 33%, #FFC300 66%, #CE1126 66%, #CE1126 100%) 1;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.login-container h1 {
+    font-family: 'Playfair Display', serif; 
+    margin-top: 0;
+    margin-bottom: 40px;
+    text-align: center;
+    color: #1C3F71; /* Acento Azul Marino */
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.login-container label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #2c2c2c;
+    font-size: 14px;
+}
+
+.login-container input {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 4px;
+    border: 1px solid #D9D9D9; 
+    font-size: 15px;
+    font-family: 'Lato', sans-serif; 
+    transition: all 0.2s ease;
+    background: #ffffff; 
+}
+
+.login-container input:focus {
+    outline: none;
+    border-color: #FFC300; 
+    background: #ffffff;
+    box-shadow: 0 0 0 1px #FFC300; 
+}
+
+.login-container button {
+    /* Se mantiene el Azul Marino para el botón de login */
+    background: #1C3F71; 
+    color: #ffffff;
+    margin-top: 24px;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: 'Lato', sans-serif; 
+    cursor: pointer;
+    transition: all 0.2s ease;
+    letter-spacing: 0.5px;
+}
+
+.login-container button:hover {
+    background: #25518D; 
+    transform: translateY(-1px);
+}
+
+.login-container button:active {
+    transform: translateY(0);
+}
+
+.small {
+    text-align: center;
+    margin-top: 20px;
+    color: #666;
+    font-size: 14px;
+}
+
+.small a {
+    color: #0033A0;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.small a:hover {
+    text-decoration: underline;
+}
+
+.message {
+    margin-top: 16px;
+    padding: 12px;
+    border-radius: 4px;
+    text-align: center;
+    font-weight: 500;
+    font-size: 14px;
+    min-height: 20px;
+}
+
+.message:not(:empty) {
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ------------------------------------------------------------- */
+/* Dashboard */
+/* ------------------------------------------------------------- */
+main {
+    min-height: calc(100vh - 100px);
+}
+
+.dashboard {
+    margin: 50px auto;
+    padding: 45px;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); 
+    border-top: 4px solid transparent;
+    /* Franja institucional en el dashboard */
+    border-image: linear-gradient(to right, #0033A0 0%, #0033A0 33%, #FFC300 33%, #FFC300 66%, #CE1126 66%, #CE1126 100%) 1;
+}
+
+.dashboard h1 {
+    font-family: 'Playfair Display', serif; 
+    color: #1C3F71; /* Acento Azul Marino */
+    font-size: 40px; 
+    font-weight: 700;
+    margin-bottom: 5px; 
+    letter-spacing: 1.5px;
+}
+
+.dashboard > p {
+    color: #888; 
+    margin-bottom: 40px;
+    font-size: 16px;
+    font-style: italic;
+    border-bottom: 1px solid #E0E0E0; 
+    padding-bottom: 15px;
+}
+
+.cards {
+    display: flex; 
+    justify-content: center; 
+    flex-wrap: wrap; 
+    gap: 30px; 
+    margin-top: 30px;
+}
+
+.card {
+    width: 280px; 
+    height: 120px; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background: #ffffff;
+    color: #1C3F71; 
+    padding: 30px 25px; 
+    border-radius: 6px;
+    border: 2px solid #1C3F71; 
+    text-align: center;
+    font-weight: 700;
+    font-size: 16px; 
+    transition: all 0.3s ease;
+    cursor: pointer;
+    letter-spacing: 0.8px; 
+    position: relative;
+    overflow: hidden;
+    font-family: 'Lato', sans-serif; 
+}
+
+/* Estilo para los iconos dentro de las tarjetas */
+.card i {
+    font-size: 2em; 
+    margin-bottom: 5px;
+    color: #1C3F71; 
+    transition: color 0.3s ease;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    /* Franja institucional en la tarjeta */
+    background: linear-gradient(to right, #0033A0 0%, #0033A0 33%, #FFC300 33%, #FFC300 66%, #CE1126 66%, #CE1126 100%);
+    transform: translateY(4px);
+    transition: transform 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px); 
+    border-color: #FFC300; 
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15); 
+    color: #1C3F71; 
+}
+
+.card:hover i {
+    color: #FFC300; 
+}
+
+.card:hover::before {
+    transform: translateY(0);
+}
+
+/* ------------------------------------------------------------- */
+/* Módulos - Estilos adicionales */
+/* ------------------------------------------------------------- */
+.module-section {
+    margin: 30px auto;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); 
+    border-top: 4px solid transparent;
+    /* Franja institucional en la sección del módulo */
+    border-image: linear-gradient(to right, #0033A0 0%, #0033A0 33%, #FFC300 33%, #FFC300 66%, #CE1126 66%, #CE1126 100%) 1;
+}
+
+.module-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.module-header h1 {
+    font-family: 'Playfair Display', serif; 
+    color: #1C3F71; /* Acento Azul Marino */
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.btn-primary {
+    /* AJUSTE: Ahora Gris Carbón, igual que la barra superior */
+    background: #36454F; 
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: 'Lato', sans-serif; 
+}
+
+.btn-primary:hover {
+    /* Tono más claro del Gris Carbón */
+    background: #4A5761; 
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: #7F8C8D; 
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: 'Lato', sans-serif; 
+}
+
+.btn-secondary:hover {
+    background: #6D7B7C;
+}
+
+.btn-delete {
+    background: #e74c3c;
+    color: #ffffff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-delete:hover {
+    background: #c0392b;
+}
+
+/* ------------------------------------------------------------- */
+/* Formularios */
+/* ------------------------------------------------------------- */
+.form-container {
+    background: #f8f9fa;
+    padding: 25px;
+    border-radius: 6px;
+    margin-bottom: 30px;
+    border: 1px solid #e0e0e0;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        max-height: 0;
+        overflow: hidden;
+    }
+    to {
+        opacity: 1;
+        max-height: 1000px;
+    }
+}
+
+/* NUEVA REGLA: Oculta el formulario al inicio */
+.form-container.hidden {
+    display: none;
+    max-height: 0;
+    overflow: hidden; 
+}
+
+
+.form-container h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #2c2c2c;
+    font-size: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #2c2c2c;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 10px 14px;
+    border: 1px solid #D9D9D9; 
+    border-radius: 4px;
+    font-size: 15px;
+    font-family: 'Lato', sans-serif; 
+    background: #ffffff;
+    transition: all 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #FFC300; 
+    box-shadow: 0 0 0 1px #FFC300;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+/* ------------------------------------------------------------- */
+/* Filtros */
+/* ------------------------------------------------------------- */
+.filter-section {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap; /* Para responsive */
+}
+
+.filter-section label {
+    font-weight: 600;
+    color: #2c2c2c;
+}
+
+.filter-section select {
+    padding: 8px 14px;
+    border: 1px solid #D9D9D9; 
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: 'Lato', sans-serif; 
+    background: #ffffff;
+    cursor: pointer;
+}
+
+/* ------------------------------------------------------------- */
+/* Tablas */
+/* ------------------------------------------------------------- */
+.table-container {
+    overflow-x: auto;
+    border-radius: 6px;
+    border: 1px solid #e0e0e0;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.data-table thead {
+    /* Gris Carbón, igual que la barra superior */
+    background: #36454F; 
+    color: #ffffff;
+}
+
+.data-table thead th {
+    padding: 16px 12px; 
+    text-align: left;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.3px;
+    font-family: 'Lato', sans-serif;
+}
+
+.data-table tbody tr {
+    border-bottom: 1px solid #e0e0e0;
+    transition: background 0.2s ease;
+}
+
+.data-table tbody tr:hover {
+    background: #f7f7f0; 
+}
+
+.data-table tbody td {
+    padding: 12px;
+    color: #2c2c2c;
+}
+
+.data-table tbody td.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #95a5a6;
+    font-style: italic;
+}
+
+/* ------------------------------------------------------------- */
+/* ESTILOS DE ESTADO (Instrumentos) */
+/* ------------------------------------------------------------- */
+.data-table tbody td span[class^="estado-"] {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.estado-disponible {
+    background-color: #e6f7e9; /* Verde claro */
+    color: #388e3c; /* Verde oscuro */
+    border: 1px solid #c8e6c9;
+}
+
+.estado-prestado {
+    background-color: #fff8e1; /* Amarillo claro */
+    color: #fbc02d; /* Amarillo/Dorado oscuro */
+    border: 1px solid #fff59d;
+}
+
+.estado-mantenimiento {
+    background-color: #e3f2fd; /* Azul claro */
+    color: #1976d2; /* Azul oscuro */
+    border: 1px solid #bbdefb;
+}
+
+.estado-baja {
+    background-color: #fbe6e6; /* Rojo claro */
+    color: #e53935; /* Rojo oscuro */
+    border: 1px solid #ffcdd2;
+}
+
+
+/* ------------------------------------------------------------- */
+/* Responsive */
+/* ------------------------------------------------------------- */
+@media (max-width: 768px) {
+    .site-header .container {
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+    }
+
+    .site-header h2 {
+        font-size: 20px;
+        text-align: center;
+    }
+
+    .site-header nav {
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+    }
+
+    .login-container {
+        margin: 40px 20px;
+        padding: 35px 28px;
+    }
+
+    .dashboard {
+        margin: 30px 20px;
+        padding: 30px 25px;
+    }
+
+    .cards {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card {
+        width: 100%; 
+    }
+
+    .module-section {
+        margin: 20px;
+        padding: 25px 20px;
+    }
+
+    .module-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .module-header h1 {
+        font-size: 24px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions button {
+        width: 100%;
+    }
+
+    .filter-section {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .filter-section select {
+        width: 100%;
+    }
+
+    .table-container {
+        font-size: 12px;
+    }
+
+    .data-table thead th,
+    .data-table tbody td {
+        padding: 10px 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .site-header h2 {
+        font-size: 18px;
+    }
+
+    .login-container h1 {
+        font-size: 24px;
+    }
+
+    .login-container {
+        padding: 28px 22px;
+    }
+
+    .dashboard h1 {
+        font-size: 26px;
+    }
+}
+
+/* ------------------------------------------------------------- */
+/* ESTILOS ADICIONALES PARA LOGIN/REGISTER (CAMPOS DE ROL)       */
+/* ------------------------------------------------------------- */
+
+/* Estilo para el campo SELECT (Rol) dentro del contenedor de login */
+.login-container select {
+    /* Las propiedades deben coincidir con .login-container input */
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 4px;
+    border: 1px solid #D9D9D9; 
+    font-size: 15px;
+    font-family: 'Lato', sans-serif; 
+    transition: all 0.2s ease;
+    background: #ffffff;
+    /* Asegura que el color del texto sea visible */
+    color: #2c2c2c; 
+    
+    /* Pequeño ajuste para el cursor del selector */
+    appearance: none; /* Quita el estilo nativo de flecha en la mayoría de navegadores */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2220%22%20height%3D%2220%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M5%208l5%205%205-5z%22%20fill%3D%22%23666%22%2F%3E%3C%2Fsvg%3E');
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+}
+
+/* Estilo del foco para el selector (Amarillo Vivo) */
+.login-container select:focus {
+    outline: none;
+    border-color: #FFC300; 
+    box-shadow: 0 0 0 1px #FFC300; 
+}
+
+/* Estilo para el contenedor del código (Añadido margen superior) */
+#codeGroup {
+    margin-top: 18px; /* Espacio para separarlo del selector de Rol */
+    animation: fadeIn 0.4s ease;
+}
+
+/* Puedes usar la animación que ya tienes definida */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================= */
+/* --- AÑADIR ESTO AL FINAL DE /css/styles.css --- */
+/* (Reemplaza el bloque de sidebar anterior si ya lo tenías) */
+/* ============================================================= */
+
+/* 1. Estilo del Botón de Menú (Sin cambios) */
+.menu-toggle {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: #ffffff;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 4px;
+    margin-right: 20px;
+    transition: all 0.2s ease;
+    align-self: center;
+}
+
+.menu-toggle:hover {
+    background: #FFC300;
+    color: #36454F;
+    border-color: #FFC300;
+}
+
+/* 2. Corrección de layout para Header y Contenido */
+
+/* El Header (sticky) se posiciona con 'left' y 'width' */
+.site-header {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 900;
+    transition: left 0.3s ease, width 0.3s ease;
+}
+
+/* El *envoltorio* del contenido (estático) se mueve con 'margin-left' */
+.main-content-wrapper {
+    transition: margin-left 0.3s ease;
+    margin-left: 0; /* Por defecto */
+}
+        
+/* 3. Reglas de estado ABIERTO */
+
+/* El Header se mueve */
+body.sidebar-open .site-header {
+    left: 250px;
+    width: calc(100% - 250px);
+}
+
+/* El *envoltorio* del contenido se mueve */
+body.sidebar-open .main-content-wrapper {
+    margin-left: 250px;
+}
+
+/* ========================
+   ESTILOS PARA FILTROS
+   ======================== */
+
+.filter-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    padding: 16px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 1px solid #eee;
+}
+
+.filter-container .form-group {
+    margin: 0;
+}
+
+.filter-container .form-group label {
+    font-weight: 700;
+    font-size: 0.9em;
+    color: #555;
+}
+
+
+/* ========================
+   ESTILOS PARA BOTONES
+   ======================== */
+.acciones {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-start;
+}
+
+.btn-edit {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.9em;
+}
+.btn-edit:hover {
+    background-color: #0056b3;
+}
+/* Asegurarse que el btn-delete (que ya tenías) se vea similar */
+.btn-delete {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.9em;
+}
+.btn-delete:hover {
+    background-color: #c82333;
+}
+
+
+/* ========================
+   ESTILOS PARA EL MODAL
+   ======================== */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.modal-content {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    max-width: 800px; /* Más ancho para el formulario */
+    position: relative;
+    max-height: 90vh; /* Alto máximo */
+    overflow-y: auto; /* Scroll si el contenido es muy alto */
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #aaa;
+    cursor: pointer;
+}
+
+.modal-close:hover {
+    color: #333;
+}
+
+.modal-content h3 {
+    margin-top: 0;
+    margin-bottom: 25px;
+    color: #333;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8em;
+}
+
+/* Reusamos el form-grid del formulario de añadir */
+.modal-content .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+.modal-content .form-actions {
+    margin-top: 25px;
+    text-align: right;
+}
+
+/* Responsive para el modal en pantallas pequeñas */
+@media (max-width: 768px) {
+    .modal-content .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ========================
+   ESTILOS PARA FILTROS
+   ======================== */
+
+.filter-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    padding: 16px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 1px solid #eee;
+}
+
+.filter-container .form-group {
+    margin: 0;
+}
+
+.filter-container .form-group label {
+    font-weight: 700;
+    font-size: 0.9em;
+    color: #555;
+}
+
+
+/* ========================
+   ESTILOS PARA BOTONES
+   ======================== */
+.acciones {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-start;
+}
+
+.btn-edit {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.9em;
+}
+.btn-edit:hover {
+    background-color: #0056b3;
+}
+/* Asegurarse que el btn-delete (que ya tenías) se vea similar */
+.btn-delete {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.9em;
+}
+.btn-delete:hover {
+    background-color: #c82333;
+}
+
+
+/* ========================
+   ESTILOS PARA EL MODAL
+   ======================== */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.modal-content {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    max-width: 800px; /* Más ancho para el formulario */
+    position: relative;
+    max-height: 90vh; /* Alto máximo */
+    overflow-y: auto; /* Scroll si el contenido es muy alto */
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #aaa;
+    cursor: pointer;
+}
+
+.modal-close:hover {
+    color: #333;
+}
+
+.modal-content h3 {
+    margin-top: 0;
+    margin-bottom: 25px;
+    color: #333;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8em;
+}
+
+/* Reusamos el form-grid del formulario de añadir */
+.modal-content .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+.modal-content .form-actions {
+    margin-top: 25px;
+    text-align: right;
+}
+
+/* Responsive para el modal en pantallas pequeñas */
+@media (max-width: 768px) {
+    .modal-content .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ========================
+   ESTILOS PARA ACCIONES DE FILTROS
+   ======================== */
+.filter-actions {
+    display: flex;
+    justify-content: flex-end; /* Alinea los botones a la derecha */
+    gap: 10px;
+    margin-top: -10px; /* Pega los botones un poco más cerca de los filtros */
+    margin-bottom: 20px; /* Espacio antes de la tabla */
+}
+
+/* Usamos las clases que ya definimos para los botones del modal */
+/* (btn-primary y btn-secondary ya deberían estar definidos, 
+   pero si no, aquí están los estilos) */
+
+.filter-actions .btn-primary {
+    background-color: #007bff; /* Azul */
+    color: white;
+    /* ... otros estilos de btn-primary si no existen ... */
+    /* padding: 10px 15px; */
+    /* border: none; */
+    /* border-radius: 5px; */
+    /* cursor: pointer; */
+}
+
+.filter-actions .btn-secondary {
+    background-color: #6c757d; /* Gris */
+    color: white;
+    /* ... otros estilos de btn-secondary si no existen ... */
+    /* padding: 10px 15px; */
+    /* border: none; */
+    /* border-radius: 5px; */
+    /* cursor: pointer; */
+}
+
+
+/* =================================== */
+/* ===== ESTILOS PARA BOTÓN GOOGLE ===== */
+/* =================================== */
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: #888;
+    margin: 25px 0;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.auth-divider:not(:empty)::before {
+    margin-right: .5em;
+}
+
+.auth-divider:not(:empty)::after {
+    margin-left: .5em;
+}
+
+.btn-google {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 12px;
+    background-color: #ffffff;
+    color: #444;
+    border: 1px solid #D9D9D9;
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: 'Lato', sans-serif;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.btn-google:hover {
+    background-color: #f8f8f8;
+    border-color: #ccc;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.btn-google i {
+    color: #DB4437; /* Color de Google */
+    font-size: 18px;
+    margin-right: 12px;
+}

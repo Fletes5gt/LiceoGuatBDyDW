@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Eventos - Banda Escolar</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="/css/styles.css" />
+</head>
+
+<body data-user-rol="<%= user_rol %>">
+
+    <%- include('partials/header', { username: username, showSidebarButton: true }) %>
+
+
+    <div class="main-content-wrapper">
+        <main class="container">
+            
+            <div class="module-section">
+                <div class="module-header">
+                    <h1>Gestión de Eventos Musicales (Consulta)</h1>
+                </div>
+
+                <div id="mensaje" class="message"></div>
+                
+                <div class="table-container">
+                    <table class="data-table"> <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Evento</th>
+                                <th>Fecha</th>
+                                <th>Lugar</th>
+                                <th>Coordinador</th>
+                                <th>Pelotón</th>
+                                <th id="headerAccionesEventos" style="display: none;">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaEventos">
+                            <tr>
+                                <td colspan="7" class="empty-state">Cargando eventos...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="/js/main.js"></script> <script src="/js/eventos-estudiante.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            var dropdowns = document.querySelectorAll(".dropdown-toggle");
+            dropdowns.forEach(function(dropdown) {
+                dropdown.addEventListener("click", function(event) {
+                    event.preventDefault();
+                    var submenu = this.nextElementSibling;
+                    var parentMenuItem = this.closest('.menu-item');
+                    submenu.classList.toggle('open');
+                    parentMenuItem.classList.toggle('open');
+                });
+            });
+            
+            var menuToggle = document.getElementById('menuToggle');
+            var sidebar = document.getElementById('sidebar');
+            var body = document.body;
+
+            if (menuToggle && sidebar) {
+                menuToggle.addEventListener('click', function() {
+                    sidebar.classList.toggle('open');
+                    body.classList.toggle('sidebar-open');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

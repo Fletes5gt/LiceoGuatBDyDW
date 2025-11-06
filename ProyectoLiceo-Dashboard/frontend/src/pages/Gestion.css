@@ -1,0 +1,84 @@
+.gestion-container {
+  padding: 24px;
+}
+
+.gestion-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 20px;
+}
+
+.gestion-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 20px;
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.gestion-card h3 {
+  margin-top: 0;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+
+/* Ocupa todo el ancho */
+.full-width {
+  grid-column: 1 / -1;
+}
+
+/* Grid para los componentes internos */
+.gestion-sub-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+/* Estilo para el input de ID */
+.id-input {
+  width: 100%;
+  padding: 10px;
+  font-size: 1.1em;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box; /* Para que el padding no afecte el ancho */
+}
+
+/* Ajustes para los formularios dentro de las tarjetas */
+.gestion-card form div {
+  margin-bottom: 15px;
+}
+
+.gestion-card form label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+.gestion-card form input,
+.gestion-card form select,
+.gestion-card form button {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box; /* Importante */
+}
+
+.gestion-card form button {
+  background-color: #3b82f6;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+.gestion-card form button:hover {
+  background-color: #2563eb;
+}
+
+/* Media query para pantallas pequeñas */
+@media (max-width: 768px) {
+  .gestion-sub-grid {
+    grid-template-columns: 1fr;
+  }
+}

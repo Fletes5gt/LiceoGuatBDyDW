@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tablero de Ajedrez</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #2c2f33;
+            font-family: Arial, sans-serif;
+        }
+
+        .tablero {
+            display: grid;
+            grid-template-columns: repeat(8, 60px);
+            grid-template-rows: repeat(8, 60px);
+            border: 5px solid #4a4a4a;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+            border-radius: 8px;
+            overflow: hidden; 
+        }
+
+        .casilla {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.2s, box-shadow 0.2s; 
+        }
+
+        .casilla.oscura {
+            background: linear-gradient(135deg, #2a0a5a, #000000);
+        }
+
+        .casilla.clara {
+            background: linear-gradient(135deg, #87ceeb, #ffffff); 
+        }
+
+       
+        .casilla:hover {
+            transform: translateY(-5px) scale(1.1); 
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4), inset 0 0 10px rgba(255, 255, 255, 0.2); 
+            z-index: 10; 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="tablero">
+        <div class="casilla clara"></div>
+        <div class="casilla oscura"></div>
+        <div class="casilla clara"></div>
+        <div class="casilla oscura"></div>
+        <div class="casilla clara"></div>
+        <div class="casilla oscura"></div>
+        <div class="casilla clara"></div>
+        <div class="casilla oscura"></div>
+        <div class="casilla oscura"></div>
+        <div class="casilla clara"></div>
+        <div class="casilla oscura"></div>
+        <div class="casilla clara"></div>
+        <div class="casilla oscura"></div>
+        <div class="casilla clara"></div>
+        <div class="casilla oscura"></div>
+        <div class="casilla clara"></div>
+        <div class="casilla clara"></div>
+        <div class="casilla oscura"></div>
+        <div class="casilla clara"></div>
+        <div class="casilla oscura"></div>
+        <div class="casilla clara"></div>
+        <div class="casilla oscura"></div>
+        <div class="casilla clara"></div>
+        <div class="casilla oscura"></div>
+        <div class="casilla oscura"></div>
+        <div class="casilla clara"></div>
+        <div class="casilla oscura"></div>
+        <div class="casilla clara"></div>
+        <div class="casilla oscura"></div>
+        <div class="casilla clara"></div>
+        <div class="casilla oscura"></div>
+        <div class="casilla clara"></div>
+        <div class="casilla clara"></div>
+        <div class="casilla oscura"></div>
+        <div class="casilla clara"></div>
+        <div class="casilla oscura"></div>
+        <div class="casilla clara"></div>
+        <div class="casilla oscura"></div>
+        <div class="casilla clara"></div>
+        <div class="casilla oscura"></div>
+        <div class="casilla oscura"></div>
+        <div class="casilla clara"></div>
+        <div class="casilla oscura"></div>
+        <div class="casilla clara"></div>
+        <div class="casilla oscura"></div>
+        <div class="casilla clara"></div>
+        <div class="casilla oscura"></div>
+        <div class="casilla clara"></div>
+        <div class="casilla clara"></div>
+        <div class="casilla oscura"></div>
+        <div class="casilla clara"></div>
+        <div class="casilla oscura"></div>
+        <div class="casilla clara"></div>
+        <div class="casilla oscura"></div>
+        <div class="casilla clara"></div>
+        <div class="casilla oscura"></div>
+        <div class="casilla oscura"></div>
+        <div class="casilla clara"></div>
+        <div class="casilla oscura"></div>
+        <div class="casilla clara"></div>
+        <div class="casilla oscura"></div>
+        <div class="casilla clara"></div>
+        <div class="casilla oscura"></div>
+        <div class="casilla clara"></div>
+    </div>
+    
+</body>
+</html>
